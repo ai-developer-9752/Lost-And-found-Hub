@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lost & Found Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+  </head>
+  <body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-icon">
+              <span class="material-symbols-outlined">travel_explore</span>
+            </span>
+            <span>Lost & Found Hub</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html" class="active">Browse Feed</a>
+            <a href="my-reports.html">My Reports</a>
+            <a href="admin.html">Admin</a>
+          </nav>
+        </div>
+
+        <div class="header-actions">
+          <a href="report-lost.html" class="btn btn-secondary">
+            <span class="material-symbols-outlined">campaign</span>
+            <span>Report Lost</span>
+          </a>
+          <a href="report-found.html" class="btn btn-primary">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Report Found</span>
+          </a>
+          <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero & Search / Filter Section -->
+      <section class="hero-section">
+        <div class="container hero-stack">
+          <div class="hero-heading-wrap">
+            <h1>Find what you lost. Return what you found.</h1>
+            <p>Search active campus and community reports by item name, category, or last-seen location.</p>
+          </div>
+
+          <!-- Search & Location -->
+          <div class="search-grid">
+            <form id="hub-search-form" class="search-bar" role="search">
+              <span class="material-symbols-outlined">search</span>
+              <input id="search-input" type="search" placeholder="Search by item name, brand, or detail (e.g. AirPods, Wallet, Library)..."/>
+              <button type="submit" class="btn btn-primary btn-search">Search</button>
+            </form>
+
+            <div class="location-box">
+              <span class="material-symbols-outlined">location_on</span>
+              <select id="location-filter" aria-label="Filter by location">
+                <option value="all">All Campus Locations</option>
+                <option value="Library">Library</option>
+                <option value="Arts Block">Arts Block</option>
+                <option value="Science Block">Science Block</option>
+                <option value="Ground">Ground</option>
+                <option value="Canteen">Canteen</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Status & Category Filters -->
+          <div class="filter-controls">
+            <div class="status-group" role="group" aria-label="Filter by status">
+              <button type="button" data-status-filter="all" class="status-pill active">All Reports</button>
+              <button type="button" data-status-filter="Lost" class="status-pill">Lost</button>
+              <button type="button" data-status-filter="Found" class="status-pill">Found</button>
+            </div>
+
+            <div class="category-group" role="group" aria-label="Filter by category">
+              <button type="button" data-category-filter="all" class="category-chip active">All Categories</button>
+              <button type="button" data-category-filter="Electronics" class="category-chip">
+                <span class="material-symbols-outlined">smartphone</span>
+                <span>Electronics</span>
+              </button>
+              <button type="button" data-category-filter="Wallets" class="category-chip">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span>Wallets</span>
+              </button>
+              <button type="button" data-category-filter="Bags" class="category-chip">
+                <span class="material-symbols-outlined">backpack</span>
+                <span>Bags</span>
+              </button>
+              <button type="button" data-category-filter="Keys" class="category-chip">
+                <span class="material-symbols-outlined">key</span>
+                <span>Keys</span>
+              </button>
+              <button type="button" data-category-filter="Documents" class="category-chip">
+                <span class="material-symbols-outlined">badge</span>
+                <span>Documents</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reported Items Grid -->
+      <section class="feed-section">
+        <div class="container feed-stack">
+          <div class="feed-header">
+            <h2>Recent Reports</h2>
+            <p id="results-count" class="results-count">Showing 6 of 6 active items</p>
+          </div>
+
+          <div id="items-grid" class="items-grid">
+            <!-- Card 1 -->
+            <article class="item-card" data-status="Found" data-category="Electronics" data-location="Canteen" data-keywords="airpods pro space gray case wireless earbuds coffee commons">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=AirPods+Pro+Case" alt="Space Gray AirPods Pro case"/>
+                  <span class="badge badge-found">Found</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Electronics</span>
+                    <span class="card-time">2h ago</span>
+                  </div>
+                  <h3 class="card-title">Space Gray AirPods Pro Case</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Canteen</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1042</span>
+                <button type="button" class="btn btn-claim">Claim Item</button>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="item-card" data-status="Lost" data-category="Electronics" data-location="Library" data-keywords="iphone 15 smartphone black clear case central library 2nd floor">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=iPhone+15+Black" alt="Black iPhone 15 in clear case"/>
+                  <span class="badge badge-lost">Lost</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Electronics</span>
+                    <span class="card-time">3h ago</span>
+                  </div>
+                  <h3 class="card-title">Black iPhone 15 in Clear Case</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Library</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1041</span>
+                <button type="button" class="btn btn-found-action">I Found This</button>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="item-card" data-status="Found" data-category="Wallets" data-location="Ground" data-keywords="brown leather bifold wallet north gate transit shuttle stop">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=Brown+Leather+Wallet" alt="Brown leather bifold wallet"/>
+                  <span class="badge badge-found">Found</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Wallets</span>
+                    <span class="card-time">4h ago</span>
+                  </div>
+                  <h3 class="card-title">Brown Leather Bifold Wallet</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Ground</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1039</span>
+                <button type="button" class="btn btn-claim">Claim Item</button>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="item-card" data-status="Lost" data-category="Bags" data-location="Arts Block" data-keywords="navy canvas backpack student bag science hall room 204">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=Navy+Canvas+Backpack" alt="Navy canvas student backpack"/>
+                  <span class="badge badge-lost">Lost</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Bags</span>
+                    <span class="card-time">6h ago</span>
+                  </div>
+                  <h3 class="card-title">Navy Canvas Student Backpack</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Arts Block</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1037</span>
+                <button type="button" class="btn btn-found-action">I Found This</button>
+              </div>
+            </article>
+
+            <!-- Card 5 -->
+            <article class="item-card" data-status="Found" data-category="Keys" data-location="Science Block" data-keywords="toyota key fob brass tag navy lanyard keys science hall lot b">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=Key+Fob+%26+Tag" alt="Key fob and brass tag"/>
+                  <span class="badge badge-found">Found</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Keys</span>
+                    <span class="card-time">Yesterday</span>
+                  </div>
+                  <h3 class="card-title">Toyota Key Fob & Brass Tag</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Science Block</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1034</span>
+                <button type="button" class="btn btn-claim">Claim Item</button>
+              </div>
+            </article>
+
+            <!-- Card 6 -->
+            <article class="item-card" data-status="Lost" data-category="Documents" data-location="Ground" data-keywords="campus id student card metro transit pass documents student union">
+              <div class="card-top">
+                <div class="card-image-box">
+                  <img src="https://placehold.co/600x400/E8E7F3/1A1B23?text=Campus+ID+Card" alt="Campus ID and metro transit pass"/>
+                  <span class="badge badge-lost">Lost</span>
+                </div>
+                <div class="card-meta">
+                  <div class="card-meta-row">
+                    <span class="card-category">Documents</span>
+                    <span class="card-time">Yesterday</span>
+                  </div>
+                  <h3 class="card-title">Campus ID & Metro Transit Pass</h3>
+                  <p class="card-location">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <span>Ground</span>
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="card-id">ID #LF-1031</span>
+                <button type="button" class="btn btn-found-action">I Found This</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-icon">
+              <span class="material-symbols-outlined">search_off</span>
+            </span>
+            <div class="empty-text">
+              <h3>No matching items found</h3>
+              <p>Try clearing a filter or submit a new Lost report so others can keep an eye out.</p>
+            </div>
+            <button id="reset-filters-btn" type="button" class="btn btn-primary">Clear All Filters</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Lost & Found Hub · Verified campus & community item recovery</p>
+        <div class="footer-links">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html">My Reports</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const searchInput = document.getElementById("search-input");
+      const searchForm = document.getElementById("hub-search-form");
+      const locationSelect = document.getElementById("location-filter");
+      const statusButtons = document.querySelectorAll(".status-pill");
+      const categoryButtons = document.querySelectorAll(".category-chip");
+      const cards = document.querySelectorAll(".item-card");
+      const resultsCount = document.getElementById("results-count");
+      const emptyState = document.getElementById("empty-state");
+      const itemsGrid = document.getElementById("items-grid");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      let activeStatus = "all";
+      let activeCategory = "all";
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        const location = locationSelect.value;
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const matchesStatus =
+            activeStatus === "all" || card.dataset.status === activeStatus;
+          const matchesCategory =
+            activeCategory === "all" || card.dataset.category === activeCategory;
+          const matchesLocation =
+            location === "all" || card.dataset.location === location;
+          const text =
+            `${card.textContent} ${card.dataset.keywords || ""}`.toLowerCase();
+          const matchesQuery = !query || text.includes(query);
+
+          const show =
+            matchesStatus && matchesCategory && matchesLocation && matchesQuery;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+
+        resultsCount.textContent = `Showing ${visible} of ${cards.length} active items`;
+        emptyState.hidden = visible > 0;
+        itemsGrid.hidden = visible === 0;
+      }
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+      locationSelect.addEventListener("change", applyFilters);
+
+      statusButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeStatus = btn.dataset.statusFilter;
+          statusButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.categoryFilter;
+          categoryButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+
+      resetBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        locationSelect.value = "all";
+        activeStatus = "all";
+        activeCategory = "all";
+        statusButtons.forEach((b) =>
+          b.classList.toggle("active", b.dataset.statusFilter === "all"),
+        );
+        categoryButtons.forEach((b) =>
+          b.classList.toggle("active", b.dataset.categoryFilter === "all"),
+        );
+        applyFilters();
+      });
+    </script>
+  </body>
+</html>

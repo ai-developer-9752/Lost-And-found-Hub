@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Lost & Found Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin-guard.js"></script>
+<script src="js/admin.js"></script>
+  <style>
+    .admin-page {
+      padding: 40px 0;
+    }
+
+    .admin-header {
+      margin-bottom: 24px;
+    }
+
+    .admin-header h1 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .admin-header p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .table-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .table-toolbar h2 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .admin-search {
+      padding: 8px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .admin-search:focus {
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    th {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-hero);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-lost {
+      background-color: var(--secondary-tint);
+      color: var(--on-secondary-tint);
+    }
+
+    .pill-found {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .pill-resolved {
+      background-color: var(--primary-tint);
+      color: var(--on-primary-tint);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 5px 11px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </span>
+          <span>Lost & Found Hub</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html">My Reports</a>
+          <a href="admin.html" class="active">Admin</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="report-lost.html" class="btn btn-secondary hide-mobile">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Report Lost</span>
+        </a>
+        <a href="report-found.html" class="btn btn-primary">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Report Found</span>
+        </a>
+        <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container">
+      <div class="admin-header">
+        <h1>Admin Moderation Panel</h1>
+        <p>Monitor all campus lost & found submissions, mark items as resolved, or remove invalid entries.</p>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Total Reports</span>
+          <span class="stat-value" id="stat-total">4</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lost Items</span>
+          <span class="stat-value" id="stat-lost">2</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Found Items</span>
+          <span class="stat-value" id="stat-found">2</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Resolved</span>
+          <span class="stat-value" id="stat-resolved">0</span>
+        </div>
+      </div>
+
+      <!-- Reports Table -->
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h2>All Submitted Reports</h2>
+          <input type="search" id="admin-search" class="admin-search" placeholder="Search item, location, or status..." />
+        </div>
+
+        <table id="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-status="Found">
+              <td>#LF-1042</td>
+              <td>Space Gray AirPods Pro Case</td>
+              <td>Electronics</td>
+              <td>Student Union</td>
+              <td><span class="pill pill-found">Found</span></td>
+              <td>
+                <div class="action-group">
+                  <button type="button" class="btn btn-outline btn-sm resolve-row">Resolve</button>
+                  <button type="button" class="btn btn-secondary btn-sm delete-row">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="Lost">
+              <td>#LF-1041</td>
+              <td>Black iPhone 15 in Clear Case</td>
+              <td>Electronics</td>
+              <td>Central Library</td>
+              <td><span class="pill pill-lost">Lost</span></td>
+              <td>
+                <div class="action-group">
+                  <button type="button" class="btn btn-outline btn-sm resolve-row">Resolve</button>
+                  <button type="button" class="btn btn-secondary btn-sm delete-row">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="Found">
+              <td>#LF-1039</td>
+              <td>Brown Leather Bifold Wallet</td>
+              <td>Wallets</td>
+              <td>North Gate Transit</td>
+              <td><span class="pill pill-found">Found</span></td>
+              <td>
+                <div class="action-group">
+                  <button type="button" class="btn btn-outline btn-sm resolve-row">Resolve</button>
+                  <button type="button" class="btn btn-secondary btn-sm delete-row">Delete</button>
+                </div>
+              </td>
+            </tr>
+            <tr data-status="Lost">
+              <td>#LF-1037</td>
+              <td>Navy Canvas Student Backpack</td>
+              <td>Bags</td>
+              <td>Science Hall</td>
+              <td><span class="pill pill-lost">Lost</span></td>
+              <td>
+                <div class="action-group">
+                  <button type="button" class="btn btn-outline btn-sm resolve-row">Resolve</button>
+                  <button type="button" class="btn btn-secondary btn-sm delete-row">Delete</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lost & Found Hub · Verified campus & community item recovery</p>
+      <div class="footer-links">
+        <a href="index.html">Browse Feed</a>
+        <a href="my-reports.html">My Reports</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const adminSearch = document.getElementById('admin-search');
+
+    function refreshStats() {
+      const rows = document.querySelectorAll('#admin-table tbody tr');
+      let lost = 0;
+      let found = 0;
+      let resolved = 0;
+
+      rows.forEach((row) => {
+        if (row.dataset.status === 'Lost') lost++;
+        if (row.dataset.status === 'Found') found++;
+        if (row.dataset.status === 'Resolved') resolved++;
+      });
+
+      document.getElementById('stat-total').textContent = rows.length;
+      document.getElementById('stat-lost').textContent = lost;
+      document.getElementById('stat-found').textContent = found;
+      document.getElementById('stat-resolved').textContent = resolved;
+    }
+
+    adminSearch.addEventListener('input', () => {
+      const q = adminSearch.value.trim().toLowerCase();
+      document.querySelectorAll('#admin-table tbody tr').forEach((row) => {
+        row.hidden = q && !row.textContent.toLowerCase().includes(q);
+      });
+    });
+
+    document.querySelectorAll('.resolve-row').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const pill = row.querySelector('.pill');
+        row.dataset.status = 'Resolved';
+        pill.textContent = 'Resolved';
+        pill.className = 'pill pill-resolved';
+        refreshStats();
+      });
+    });
+
+    document.querySelectorAll('.delete-row').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('tr').remove();
+        refreshStats();
+      });
+    });
+  </script>
+</body>
+</html>

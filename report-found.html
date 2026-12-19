@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Found Item — Lost & Found Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/report.js"></script>
+  <style>
+    .form-page {
+      padding: 40px 0;
+    }
+
+    .form-header {
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-badge-found {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .form-badge-found .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .form-header h1 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .report-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+
+    .fields-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: var(--surface);
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 55, 176, 0.12);
+    }
+
+    .upload-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .upload-box {
+      flex: 1;
+      border: 1.5px dashed var(--border-color);
+      border-radius: 14px;
+      background-color: var(--bg-hero);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .upload-box:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-box strong {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .upload-box span.hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 20px;
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-hero);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .report-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </span>
+          <span>Lost & Found Hub</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html">My Reports</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="report-lost.html" class="btn btn-secondary hide-mobile">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Report Lost</span>
+        </a>
+        <a href="report-found.html" class="btn btn-primary">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Report Found</span>
+        </a>
+        <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <div class="container">
+      <div class="form-header">
+        <span class="form-badge-found">
+          <span class="material-symbols-outlined">check_circle</span>
+          <span>Found Item Report</span>
+        </span>
+        <h1>Report a Found Item</h1>
+        <p>Help return a found belonging to its rightful owner by listing where and when you found it.</p>
+      </div>
+
+      <div class="report-card">
+        <form id="found-report-form">
+          <div class="report-grid">
+            <!-- Left Side: Inputs -->
+            <div class="fields-stack">
+              <div class="field-group">
+                <label for="found-name">Item Name *</label>
+                <input type="text" id="found-name" placeholder="e.g. Brown Leather Bifold Wallet" required />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="found-category">Category *</label>
+                  <select id="found-category" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Wallets">Wallets</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="found-date">Date Found *</label>
+                  <input type="date" id="found-date" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="found-location">Where Found *</label>
+                  <input type="text" id="found-location" placeholder="e.g. Student Union, Coffee Commons" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="found-contact">Your Contact / Handover Point *</label>
+                  <input type="text" id="found-contact" placeholder="e.g. 91234-56789 or Admin Desk" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="found-description">General Description *</label>
+                <textarea id="found-description" rows="4" placeholder="Describe visible features (keep one private detail to verify the real owner)..." required></textarea>
+              </div>
+            </div>
+
+            <!-- Right Side: Image Upload & Submit -->
+            <div class="upload-side">
+              <label for="found-photo" class="upload-box">
+                <span class="upload-icon" id="found-upload-icon">
+                  <span class="material-symbols-outlined">cloud_upload</span>
+                </span>
+                <strong id="found-upload-title">Upload Item Photo</strong>
+                <span class="hint" id="found-upload-hint">PNG, JPG or JPEG (Max 5MB)</span>
+                <img id="found-photo-preview" class="preview-img" alt="Selected found item preview" hidden />
+              </label>
+              <input type="file" id="found-photo" accept="image/*" hidden />
+
+              <button type="submit" class="btn btn-primary submit-btn">
+                <span class="material-symbols-outlined">send</span>
+                <span>Submit Found Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="found-status" class="status-msg" hidden></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lost & Found Hub · Verified campus & community item recovery</p>
+      <div class="footer-links">
+        <a href="index.html">Browse Feed</a>
+        <a href="my-reports.html">My Reports</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const foundPhotoInput = document.getElementById('found-photo');
+    const foundPhotoPreview = document.getElementById('found-photo-preview');
+    const foundUploadIcon = document.getElementById('found-upload-icon');
+    const foundUploadTitle = document.getElementById('found-upload-title');
+    const foundUploadHint = document.getElementById('found-upload-hint');
+
+    foundPhotoInput?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      foundPhotoPreview.src = URL.createObjectURL(file);
+      foundPhotoPreview.hidden = false;
+      foundUploadIcon.hidden = true;
+      foundUploadTitle.textContent = file.name;
+      foundUploadHint.textContent = 'Click box to change photo';
+    });
+  </script>
+</body>
+</html>

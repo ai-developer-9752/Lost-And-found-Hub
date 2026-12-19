@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Lost Item — Lost & Found Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/report.js"></script>
+  <style>
+    .form-page {
+      padding: 40px 0;
+    }
+
+    .form-header {
+      max-width: 860px;
+      margin: 0 auto 24px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--secondary-tint);
+      color: var(--on-secondary-tint);
+    }
+
+    .form-badge .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    .form-header h1 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .report-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 24px;
+    }
+
+    .fields-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: var(--surface);
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 55, 176, 0.12);
+    }
+
+    .upload-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .upload-box {
+      flex: 1;
+      border: 1.5px dashed var(--border-color);
+      border-radius: 14px;
+      background-color: var(--bg-hero);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .upload-box:hover {
+      border-color: var(--primary);
+    }
+
+    .upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-box strong {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .upload-box span.hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 20px;
+    }
+
+    .status-msg {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background-color: var(--bg-hero);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .report-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </span>
+          <span>Lost & Found Hub</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html">My Reports</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="report-lost.html" class="btn btn-secondary hide-mobile">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Report Lost</span>
+        </a>
+        <a href="report-found.html" class="btn btn-primary">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Report Found</span>
+        </a>
+        <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="form-page">
+    <div class="container">
+      <div class="form-header">
+        <span class="form-badge">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Lost Item Report</span>
+        </span>
+        <h1>Report a Lost Item</h1>
+        <p>Share accurate details so anyone who finds your item on campus can contact you quickly.</p>
+      </div>
+
+      <div class="report-card">
+        <form id="lost-report-form">
+          <div class="report-grid">
+            <!-- Left Side: Inputs -->
+            <div class="fields-stack">
+              <div class="field-group">
+                <label for="item-name">Item Name *</label>
+                <input type="text" id="item-name" placeholder="e.g. Black Boat Airdopes 141" required />
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="item-category">Category *</label>
+                  <select id="item-category" required>
+                    <option value="">Select Category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Wallets">Wallets</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="item-date">Date Lost *</label>
+                  <input type="date" id="item-date" required />
+                </div>
+              </div>
+
+              <div class="two-col">
+                <div class="field-group">
+                  <label for="item-location">Last Seen Location *</label>
+                  <input type="text" id="item-location" placeholder="e.g. Central Library, 2nd Floor" required />
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-info">Contact Phone / Email *</label>
+                  <input type="text" id="contact-info" placeholder="e.g. 98765-43210" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="item-description">Description & Identifying Marks *</label>
+                <textarea id="item-description" rows="4" placeholder="Mention color, brand, stickers, or any unique detail..." required></textarea>
+              </div>
+            </div>
+
+            <!-- Right Side: Image Upload & Submit -->
+            <div class="upload-side">
+              <label for="item-photo" class="upload-box" id="upload-area">
+                <span class="upload-icon" id="upload-icon">
+                  <span class="material-symbols-outlined">cloud_upload</span>
+                </span>
+                <strong id="upload-title">Upload Item Photo (Optional)</strong>
+                <span class="hint" id="upload-hint">PNG, JPG or JPEG (Max 5MB)</span>
+                <img id="photo-preview" class="preview-img" alt="Selected item preview" hidden />
+              </label>
+              <input type="file" id="item-photo" accept="image/*" hidden />
+
+              <button type="submit" class="btn btn-secondary submit-btn">
+                <span class="material-symbols-outlined">send</span>
+                <span>Submit Lost Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="form-status" class="status-msg" hidden></div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lost & Found Hub · Verified campus & community item recovery</p>
+      <div class="footer-links">
+        <a href="index.html">Browse Feed</a>
+        <a href="my-reports.html">My Reports</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const photoInput = document.getElementById('item-photo');
+    const photoPreview = document.getElementById('photo-preview');
+    const uploadIcon = document.getElementById('upload-icon');
+    const uploadTitle = document.getElementById('upload-title');
+    const uploadHint = document.getElementById('upload-hint');
+
+    photoInput?.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      photoPreview.src = URL.createObjectURL(file);
+      photoPreview.hidden = false;
+      uploadIcon.hidden = true;
+      uploadTitle.textContent = file.name;
+      uploadHint.textContent = 'Click box to change photo';
+    });
+  </script>
+
+</body>
+</html>

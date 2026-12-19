@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Reports — Lost & Found Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .dashboard-page {
+      padding: 40px 0;
+    }
+
+    .page-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-top h1 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .page-top p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .top-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .my-tabs {
+      display: inline-flex;
+      gap: 4px;
+      background-color: var(--bg-pill-group);
+      padding: 4px;
+      border-radius: 9999px;
+      margin-bottom: 24px;
+    }
+
+    .my-tab {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .my-tab.active {
+      background-color: var(--surface);
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .my-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .my-item-row {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .my-item-thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .my-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .my-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .my-item-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .my-item-title-row h3 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .status-tag {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .tag-lost {
+      background-color: var(--secondary-tint);
+      color: var(--on-secondary-tint);
+    }
+
+    .tag-found {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .tag-resolved {
+      background-color: var(--primary-tint);
+      color: var(--on-primary-tint);
+    }
+
+    .my-item-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .my-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-resolve {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      padding: 7px 14px;
+    }
+
+    .btn-resolve:hover {
+      background-color: #bbf7d0;
+    }
+
+    .btn-delete {
+      background-color: var(--secondary-tint);
+      color: var(--on-secondary-tint);
+      padding: 7px 14px;
+    }
+
+    .btn-delete:hover {
+      background-color: var(--secondary);
+      color: #ffffff;
+    }
+
+    .empty-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">
+            <span class="material-symbols-outlined">travel_explore</span>
+          </span>
+          <span>Lost & Found Hub</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html" class="active">My Reports</a>
+          <a href="admin.html">Admin</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <a href="report-lost.html" class="btn btn-secondary hide-mobile">
+          <span class="material-symbols-outlined">campaign</span>
+          <span>Report Lost</span>
+        </a>
+        <a href="report-found.html" class="btn btn-primary">
+          <span class="material-symbols-outlined">add_circle</span>
+          <span>Report Found</span>
+        </a>
+        <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-page">
+    <div class="container">
+      <div class="page-top">
+        <div>
+          <h1>My Reports</h1>
+          <p>View items you have reported, mark them as resolved once returned, or delete old posts.</p>
+        </div>
+        <div class="top-buttons">
+          <a href="report-lost.html" class="btn btn-secondary">+ Report Lost</a>
+          <a href="report-found.html" class="btn btn-primary">+ Report Found</a>
+        </div>
+      </div>
+
+      <div class="my-tabs" role="tablist">
+        <button type="button" class="my-tab active" data-filter="all">All</button>
+        <button type="button" class="my-tab" data-filter="Lost">Lost</button>
+        <button type="button" class="my-tab" data-filter="Found">Found</button>
+        <button type="button" class="my-tab" data-filter="Resolved">Resolved</button>
+      </div>
+
+      <div id="my-reports-list" class="my-list"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lost & Found Hub · Verified campus & community item recovery</p>
+      <div class="footer-links">
+        <a href="index.html">Browse Feed</a>
+        <a href="my-reports.html">My Reports</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/my-reports.js"></script>
+</body>
+</html>

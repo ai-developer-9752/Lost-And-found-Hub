@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Sign In — Lost & Found Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+    <link rel="stylesheet" href="css/style.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <style>
+      .auth-page {
+        padding: 48px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .auth-card {
+        width: 100%;
+        max-width: 440px;
+        background-color: var(--surface);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .auth-header h1 {
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin-bottom: 4px;
+      }
+
+      .auth-header p {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        background-color: var(--bg-pill-group);
+        padding: 4px;
+        border-radius: 9999px;
+      }
+
+      .auth-tab {
+        border: none;
+        background: transparent;
+        padding: 8px 12px;
+        border-radius: 9999px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+      }
+
+      .auth-tab.active {
+        background-color: var(--surface);
+        color: var(--text-main);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 14px;
+        color: var(--text-main);
+        background-color: var(--surface);
+        outline: none;
+      }
+
+      .form-group input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 55, 176, 0.12);
+      }
+
+      .auth-submit {
+        width: 100%;
+        padding: 11px 16px;
+        margin-top: 4px;
+      }
+
+      .auth-status {
+        font-size: 13px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background-color: var(--bg-hero);
+        color: var(--text-main);
+        border: 1px solid var(--border-light);
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-icon">
+              <span class="material-symbols-outlined">travel_explore</span>
+            </span>
+            <span>Lost & Found Hub</span>
+          </a>
+
+          <nav class="primary-nav" aria-label="Main navigation">
+            <a href="index.html">Browse Feed</a>
+            <a href="my-reports.html">My Reports</a>
+            <a href="admin.html">Admin</a>
+          </nav>
+        </div>
+
+        <div class="header-actions">
+          <a href="report-lost.html" class="btn btn-secondary hide-mobile">
+            <span class="material-symbols-outlined">campaign</span>
+            <span>Report Lost</span>
+          </a>
+          <a href="report-found.html" class="btn btn-primary">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Report Found</span>
+          </a>
+          <a href="login.html" class="btn btn-outline hide-mobile">Sign In</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="auth-page">
+        <div class="container" style="display: flex; justify-content: center;">
+          <div class="auth-card">
+            <div class="auth-header">
+              <h1 id="auth-heading">Welcome back</h1>
+              <p id="auth-subheading">Sign in to report lost or found items and manage your posts.</p>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+              <button type="button" id="tab-signin" class="auth-tab active">Sign In</button>
+              <button type="button" id="tab-signup" class="auth-tab">Create Account</button>
+            </div>
+
+            <!-- Sign In Form -->
+            <form id="signin-form" class="auth-form">
+              <div class="form-group">
+                <label for="signin-email">College / Personal Email</label>
+                <input type="email" id="signin-email" placeholder="name@college.edu" required/>
+              </div>
+
+              <div class="form-group">
+                <label for="signin-password">Password</label>
+                <input type="password" id="signin-password" placeholder="Enter your password" required/>
+              </div>
+
+              <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="auth-form" hidden>
+              <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="Enter your full name" required/>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-email">College / Personal Email</label>
+                <input type="email" id="signup-email" placeholder="name@college.edu" required/>
+              </div>
+
+              <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="At least 6 characters" minlength="6" required/>
+              </div>
+
+              <button type="submit" class="btn btn-primary auth-submit">Create Account</button>
+            </form>
+
+            <div id="auth-message" class="auth-status" hidden></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>Lost & Found Hub · Verified campus & community item recovery</p>
+        <div class="footer-links">
+          <a href="index.html">Browse Feed</a>
+          <a href="my-reports.html">My Reports</a>
+          <a href="admin.html">Admin Panel</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const tabSignIn = document.getElementById("tab-signin");
+      const tabSignUp = document.getElementById("tab-signup");
+      const signInForm = document.getElementById("signin-form");
+      const signUpForm = document.getElementById("signup-form");
+      const authHeading = document.getElementById("auth-heading");
+      const authSubheading = document.getElementById("auth-subheading");
+      const authMessage = document.getElementById("auth-message");
+
+      tabSignIn.addEventListener("click", () => {
+        tabSignIn.classList.add("active");
+        tabSignUp.classList.remove("active");
+        signInForm.hidden = false;
+        signUpForm.hidden = true;
+        authHeading.textContent = "Welcome back";
+        authSubheading.textContent =
+          "Sign in to report lost or found items and manage your posts.";
+        authMessage.hidden = true;
+      });
+
+      tabSignUp.addEventListener("click", () => {
+        tabSignUp.classList.add("active");
+        tabSignIn.classList.remove("active");
+        signUpForm.hidden = false;
+        signInForm.hidden = true;
+        authHeading.textContent = "Create an account";
+        authSubheading.textContent =
+          "Register with your email to post and claim campus items.";
+        authMessage.hidden = true;
+      });
+
+      signInForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        authMessage.hidden = false;
+        authMessage.textContent =
+          "UI ready. Supabase sign-in will connect in auth.js.";
+      });
+
+      signUpForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        authMessage.hidden = false;
+        authMessage.textContent =
+          "UI ready. Supabase sign-up will connect in auth.js.";
+      });
+    </script>
+  </body>
+</html>
